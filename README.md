@@ -1,14 +1,24 @@
-# 星轨伴行 · 流萤 ｜ Windows 社区修复 V4.1
+# 星轨伴行 · 流萤 ｜ Windows 社区修复 V4.5
 
-原作由 **[LWD666](https://github.com/LWD666/astral-companion)** 开发。本仓库是 **Trusher** 维护的独立 Fork，基于 [原版 Windows v2.2.0-rc.1](https://github.com/LWD666/astral-companion/releases/tag/v2.2.0-rc.1) 修复 ChatGPT / Codex 桌面端切换窗口时的显示问题。保留原作署名、提交历史和许可。修复已在 [上游 PR #1](https://github.com/LWD666/astral-companion/pull/1) 提交给作者审阅。
+感谢 **[LWD666](https://github.com/LWD666)** 开源[《星轨伴行 · 流萤》](https://github.com/LWD666/astral-companion)。这是 **Trusher** 维护的社区 Fork，基于[原版 Windows v2.2.0-rc.1](https://github.com/LWD666/astral-companion/releases/tag/v2.2.0-rc.1)。社区版独立编号，保留原作署名、提交历史和许可。播放器改动通过 [上游 PR #1](https://github.com/LWD666/astral-companion/pull/1) 提交给作者审阅。
 
-**[下载 Windows x64 修复包](https://github.com/Trusher/astral-companion/releases/download/windows-fix-v4.1/AstralCompanion-Windows-Fix-v4.1-x64.zip)** · [发行说明和校验值](https://github.com/Trusher/astral-companion/releases/tag/windows-fix-v4.1) · [修复原理和测试记录](docs/windows-fix.md)
+**[下载 Windows x64 修复包](https://github.com/Trusher/astral-companion/releases/download/windows-fix-v4.5/AstralCompanion-Windows-Fix-v4.5-x64.zip)** · [发行说明与校验值](https://github.com/Trusher/astral-companion/releases/tag/windows-fix-v4.5) · [改动、构建与测试](docs/windows-fix.md) · [参与贡献](CONTRIBUTING.md)
+
+### V4.5 有什么变化
+
+在 ChatGPT / Codex 桌面端查看右侧文件、来源或文档时，陪伴层会让出阅读区域。关闭文档回到小卡片，旧大框随分栏收起。角色和背景仍在框外显示。
+
+右键托盘图标，打开 **右栏显示**。默认的 **流萤青边框** 会沿卡片圆角或文档分栏画实线，框内完全透明。选择 **透明无边框** 可以去掉实线。选择 **原景（保留背景）** 可以沿用之前的背景效果。
+
+### 安装或从 V4.1 升级
 
 1. 把修复包全部解压到新文件夹，双击 `ApplyFix.exe`。
-2. 选“是”从 LWD666 的 GitHub 下载原版，或选“否”指定已有的原版 Windows ZIP。工具校验文件后在旁边生成 `AstralCompanion-V4.1` 文件夹。
+2. 选“是”从 LWD666 的 GitHub 下载原版，或选“否”指定已有的原版 Windows ZIP。工具校验文件后在旁边生成 `AstralCompanion-V4.5` 文件夹。可以直接安装，无需逐版升级。
 3. 从托盘退出旧版，关闭独立欣赏窗，再运行新目录里的 `AstralCompanion.exe`。需要切换多个窗口时，请取消托盘中的单窗口锁定。
 
-### 修复内容
+适用于 Windows x64、进程名为 `ChatGPT.exe` 的桌面端。需 .NET Framework 4.8、WebView2 Runtime 和 WebGL 2。安装工具不会覆盖旧版。回退时退出新版并启动旧版即可。安装工具与播放器未签名，下载后请核对 [SHA-256](https://github.com/Trusher/astral-companion/releases/download/windows-fix-v4.5/SHA256SUMS.txt)。
+
+### 继续保留的切窗修复
 
 - **切换后消失或短暂闪白**　新窗口输入框还没就绪时保留画面，忽略来自旧窗口的测量结果。复用同尺寸的背景遮罩。
 - **右侧角色忽大忽小**　相同窗口尺寸、DPI 和设置下保持角色画布稳定。输入框、工具栏或弹窗变化时只调整局部透明度。
