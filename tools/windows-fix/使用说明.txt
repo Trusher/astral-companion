@@ -1,10 +1,10 @@
-星轨伴行 · 流萤 | Windows x64 社区修复 V4.1
+星轨伴行 · 流萤 | Windows x64 社区修复 V4.5
 
 原作及播放器作者  LWD666
 https://github.com/LWD666/astral-companion
 社区修复与打包  Trusher
-https://github.com/Trusher/astral-companion/releases/tag/windows-fix-v4.1
-给原作者的修复提交  https://github.com/LWD666/astral-companion/pull/1
+https://github.com/Trusher/astral-companion/releases/tag/windows-fix-v4.5
+源代码贡献见上游 PR #1  https://github.com/LWD666/astral-companion/pull/1
 
 这是基于原版 v2.2.0-rc.1 的独立社区修复，适用于进程名为 ChatGPT.exe 的 Windows 桌面端。未修改 DSH 插件或网页端。仅供个人免费、非商业体验。
 
@@ -12,16 +12,24 @@ https://github.com/Trusher/astral-companion/releases/tag/windows-fix-v4.1
 
 1. 将社区修复 ZIP 全部解压到可写的新文件夹。双击 ApplyFix.exe。
 2. 选“是”从原作者 GitHub 下载约 8 MB 的原版。选“否”可指定已下载的原版 ZIP，无需联网。也可以把原版 ZIP 按原文件名放在 ApplyFix.exe 旁，工具会直接使用。
-3. 工具校验原包，生成同目录下的 AstralCompanion-V4.1 文件夹。若你已在该文件夹内，修复已完成，直接进行第 4 步。
+3. 工具校验原包，生成同目录下的 AstralCompanion-V4.5 文件夹。若你已在该文件夹内，修复已完成，直接进行第 4 步。
 4. 从托盘退出正在运行的旧版，关闭独立欣赏窗。打开桌面端聊天窗口，双击新文件夹中的 AstralCompanion.exe，保留旁边的 DLL 和 web 文件夹。
 5. 切换多个聊天窗口时，保持自动跟随。若托盘显示“已锁定单个窗口”或“等待锁定窗口”，点击它即可取消锁定。
+6. 右键单击托盘图标，打开“右栏显示”。默认使用“流萤青边框”，框内完全透明。选“透明无边框”可隐藏边框，选“原景（保留背景）”可恢复原来的画面。
 
 原版下载页
 https://github.com/LWD666/astral-companion/releases/tag/v2.2.0-rc.1
 原版文件  AstralCompanion-Firefly-v2.2.0-rc.1-win-x64.zip
 原版 SHA-256  3b286e8a13276e05230b651f0be1c4edc2b613fdf5a08561d5d8198e42d8ce24
 
-本次改动
+从 V4.1 升级后
+
+· 右栏卡片和文档预览内的文字与图片保持清晰。角色和背景只在区域外显示，卡片用圆角，文档分栏用直角。
+· 文件、来源和子智能体列表变长或缩短时，边框随卡片高度更新。识别到外框和内部行时只计算一次留白。
+· 关闭文档预览后，播放器根据分栏和输入框位置撤下旧大框。小卡片稍后加载时，短时间内加快重新查找，减少边框滞留。
+· 右栏识别只读取控件类型和边界，不读取聊天正文、文件名或图片。实际跟随速度受桌面端更新控件的时间影响。
+
+保留的切窗修复
 
 · 切换窗口时立即更新图层顺序，丢弃旧窗口迟到的测量结果。输入框暂时不可用时保留画面。
 · 固定相同窗口尺寸、DPI、停靠方式和设置下的角色大小。输入框、菜单和右侧工具区改变时仅调整局部透明度。

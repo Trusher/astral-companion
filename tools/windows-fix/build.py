@@ -12,7 +12,8 @@ from zipfile import ZipFile, ZIP_DEFLATED
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 SOURCE = '3b286e8a13276e05230b651f0be1c4edc2b613fdf5a08561d5d8198e42d8ce24'
-NAME = 'AstralCompanion-Windows-Fix-v4.1-x64'
+VERSION = '4.5'
+NAME = f'AstralCompanion-Windows-Fix-v{VERSION}-x64'
 
 
 def split_player(old, new):
@@ -50,6 +51,10 @@ def main():
         old = z.read('星轨伴行/AstralCompanion.exe')
     new = (args.player/'AstralCompanion.exe').read_bytes()
     js = (args.player/'web/ambient.js').read_bytes()
+    # A stale V4.3 or V4.4 build can contain the very same ambient.js.
+    product = f'2.2.0-rc.1+trusher.{VERSION}'
+    if (product+'\0').encode('utf-16le') not in new:
+        raise ValueError('Rebuild the player for '+product)
     if js != (ROOT/'web/ambient.js').read_bytes():
         raise ValueError('Rebuild the player after modifying ambient.js')
     prefix, suffix, src, size = split_player(old, new)
@@ -57,9 +62,12 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     fw = Path(os.environ['WINDIR'])/'Microsoft.NET/Framework64/v4.0.30319'
     notes = (HERE/'使用说明.txt').read_bytes()
+    if f'windows-fix-v{VERSION}' not in notes.decode('utf-8'):
+        raise ValueError('Update the release link in the installation notes')
     with TemporaryDirectory(dir=out) as scratch:
         temp = Path(scratch)
         (temp/'Data.cs').write_text(f'''internal static class Data {{
+    internal const string Version = "{VERSION}";
     internal const int Offset = {src}, Count = {size};
     internal const string Original = "{SOURCE}", Exe = "{digest(new)}", JS = "{digest(js)}";
 }}''', encoding='ascii')

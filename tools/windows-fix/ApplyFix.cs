@@ -10,14 +10,16 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("星轨伴行 · Windows 社区修复工具")]
 [assembly: AssemblyCompany("Trusher")]
-[assembly: AssemblyVersion("4.1.0.0")]
+[assembly: AssemblyVersion(Data.Version + ".0.0")]
+[assembly: AssemblyInformationalVersion("windows-fix-v" + Data.Version)]
 
 internal static class ApplyFix {
-    const string Title = "星轨伴行 · Windows 社区修复 V4.1";
+    const string Title = "星轨伴行 · Windows 社区修复 V" + Data.Version;
+    const string FolderName = "AstralCompanion-V" + Data.Version;
     const string Original = "AstralCompanion-Firefly-v2.2.0-rc.1-win-x64.zip";
     const string Url = "https://github.com/LWD666/astral-companion/releases/download/v2.2.0-rc.1/" + Original;
     static readonly string Root = AppDomain.CurrentDomain.BaseDirectory;
-    static readonly string Output = Path.Combine(Root, "AstralCompanion-V4.1");
+    static readonly string Output = Path.Combine(Root, FolderName);
 
     static void Verify(byte[] data, string expected, string name) {
         using (var sha = SHA256.Create()) {
@@ -36,7 +38,7 @@ internal static class ApplyFix {
         ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
         var request = WebRequest.CreateHttp(Url);
         request.Timeout = request.ReadWriteTimeout = 60000;
-        request.UserAgent = "Trusher-AstralCompanion-Windows-Fix/4.1";
+        request.UserAgent = "Trusher-AstralCompanion-Windows-Fix/" + Data.Version;
         using (var response = request.GetResponse())
         using (var stream = response.GetResponseStream())
         using (var data = new MemoryStream()) {
@@ -52,7 +54,7 @@ internal static class ApplyFix {
 
     static void Assemble(string zip) {
         if (Directory.Exists(Output) || File.Exists(Output))
-            throw new IOException("已存在 AstralCompanion-V4.1。请在新的空目录解压修复包，原目录不会被覆盖。");
+            throw new IOException("已存在 " + FolderName + "。请在新的空目录解压修复包，原目录不会被覆盖。");
         if (zip != null && new FileInfo(zip).Length != 7965174)
             throw new InvalidDataException("请选择未经修改的 " + Original);
         byte[] data = zip == null ? Download() : File.ReadAllBytes(zip);
@@ -80,7 +82,7 @@ internal static class ApplyFix {
                 Verify(result, Data.JS, "ambient.js");
                 File.WriteAllBytes(Path.Combine(folder, "web", "ambient.js"), result);
             }
-            using (var notes = File.Create(Path.Combine(folder, "V4.1-修复说明.txt"))) Append(notes, "notes");
+            using (var notes = File.Create(Path.Combine(folder, "V" + Data.Version + "-修复说明.txt"))) Append(notes, "notes");
             Directory.Move(folder, Output);
         } finally {
             stage.Delete(true);
