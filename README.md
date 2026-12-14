@@ -1,4 +1,26 @@
-# 星轨伴行 · 流萤
+# 星轨伴行 · 流萤 ｜ Windows 社区修复 V4.1
+
+原作由 **[LWD666](https://github.com/LWD666/astral-companion)** 开发。本仓库是 **Trusher** 维护的独立 Fork，基于 [原版 Windows v2.2.0-rc.1](https://github.com/LWD666/astral-companion/releases/tag/v2.2.0-rc.1) 修复 ChatGPT / Codex 桌面端切换窗口时的显示问题。保留原作署名、提交历史和许可。修复已在 [上游 PR #1](https://github.com/LWD666/astral-companion/pull/1) 提交给作者审阅。
+
+**[下载 Windows x64 修复包](https://github.com/Trusher/astral-companion/releases/download/windows-fix-v4.1/AstralCompanion-Windows-Fix-v4.1-x64.zip)** · [发行说明和校验值](https://github.com/Trusher/astral-companion/releases/tag/windows-fix-v4.1) · [修复原理和测试记录](docs/windows-fix.md)
+
+1. 把修复包全部解压到新文件夹，双击 `ApplyFix.exe`。
+2. 选“是”从 LWD666 的 GitHub 下载原版，或选“否”指定已有的原版 Windows ZIP。工具校验文件后在旁边生成 `AstralCompanion-V4.1` 文件夹。
+3. 从托盘退出旧版，关闭独立欣赏窗，再运行新目录里的 `AstralCompanion.exe`。需要切换多个窗口时，请取消托盘中的单窗口锁定。
+
+### 修复内容
+
+- **切换后消失或短暂闪白**　新窗口输入框还没就绪时保留画面，忽略来自旧窗口的测量结果。复用同尺寸的背景遮罩。
+- **右侧角色忽大忽小**　相同窗口尺寸、DPI 和设置下保持角色画布稳定。输入框、工具栏或弹窗变化时只调整局部透明度。
+- **回桌面时右键受阻**　同步隐藏宿主窗体和 WebView2 输入窗口，重新激活聊天窗口时恢复。这项修复针对开发中发现的回归。
+
+补丁包不附带角色图像、图标、皮肤或 WebView2 组件，所需资源从原作者的 ZIP 在本机取用。仅供个人免费、非商业体验。请阅读 [资源使用说明](ASSETS.md) 和 [代码许可](LICENSE)。此版本未改动 DSH 插件。
+
+---
+
+## 原项目介绍与其他下载
+
+下方保留 LWD666 的原项目介绍。下方的 Windows 绿色包链接指向原版，使用社区修复请点页面顶部的下载链接。
 
 写代码时，流萤坐在窗边，发丝轻摆，蝶翼舒展。想留出更多阅读空间，Codex 可以切到「专注」，DSH 可以只保留立绘。
 
@@ -84,7 +106,7 @@ GitHub 自动提供的 **Source code (zip)** 和 **Code → Download ZIP** 是�
 ## 开发者与本地 AI 助手
 
 ```powershell
-git clone https://github.com/LWD666/astral-companion.git
+git clone https://github.com/Trusher/astral-companion.git
 cd astral-companion
 python -B run.py
 ```

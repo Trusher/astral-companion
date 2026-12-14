@@ -1,0 +1,40 @@
+星轨伴行 · 流萤 | Windows x64 社区修复 V4.1
+
+原作及播放器作者  LWD666
+https://github.com/LWD666/astral-companion
+社区修复与打包  Trusher
+https://github.com/Trusher/astral-companion/releases/tag/windows-fix-v4.1
+给原作者的修复提交  https://github.com/LWD666/astral-companion/pull/1
+
+这是基于原版 v2.2.0-rc.1 的独立社区修复，适用于进程名为 ChatGPT.exe 的 Windows 桌面端。未修改 DSH 插件或网页端。仅供个人免费、非商业体验。
+
+安装与启动
+
+1. 将社区修复 ZIP 全部解压到可写的新文件夹。双击 ApplyFix.exe。
+2. 选“是”从原作者 GitHub 下载约 8 MB 的原版。选“否”可指定已下载的原版 ZIP，无需联网。也可以把原版 ZIP 按原文件名放在 ApplyFix.exe 旁，工具会直接使用。
+3. 工具校验原包，生成同目录下的 AstralCompanion-V4.1 文件夹。若你已在该文件夹内，修复已完成，直接进行第 4 步。
+4. 从托盘退出正在运行的旧版，关闭独立欣赏窗。打开桌面端聊天窗口，双击新文件夹中的 AstralCompanion.exe，保留旁边的 DLL 和 web 文件夹。
+5. 切换多个聊天窗口时，保持自动跟随。若托盘显示“已锁定单个窗口”或“等待锁定窗口”，点击它即可取消锁定。
+
+原版下载页
+https://github.com/LWD666/astral-companion/releases/tag/v2.2.0-rc.1
+原版文件  AstralCompanion-Firefly-v2.2.0-rc.1-win-x64.zip
+原版 SHA-256  3b286e8a13276e05230b651f0be1c4edc2b613fdf5a08561d5d8198e42d8ce24
+
+本次改动
+
+· 切换窗口时立即更新图层顺序，丢弃旧窗口迟到的测量结果。输入框暂时不可用时保留画面。
+· 固定相同窗口尺寸、DPI、停靠方式和设置下的角色大小。输入框、菜单和右侧工具区改变时仅调整局部透明度。
+· 复用背景遮罩，预加载新的角色遮罩，减少切换时的闪白。预加载失败时由浏览器直接加载。
+· 返回桌面时同步隐藏外层窗体和 WebView2 输入窗口，避免拦截桌面右键。重新激活目标窗口后恢复。
+· 连续定位失败时保持待机。托盘菜单明确显示窗口锁定状态。
+
+运行条件与回退
+
+需要 Windows x64、.NET Framework 4.8、Microsoft Edge WebView2 运行时和 WebGL 2。无需 Python 或管理员权限。文件未做代码签名，请核对下载来源与 SHA256SUMS.txt，保留系统安全防护。
+本工具只在新目录下生成文件，不修改 ChatGPT、原包或原安装目录。播放器继续使用原有的本机偏好设置。回退时退出修复版并启动旧版即可。
+窗口过小、高对比度、最小化或返回桌面时，陪伴层会主动隐藏。改变窗口大小、显示缩放、停靠方式或角色大小时，画布会重新适配。不同显示器和显卡的效果可能有差异。
+
+许可与致谢
+
+感谢 LWD666 开源播放器。原程序代码适用随附的 MIT 许可，保留原署名和许可全文。流萤角色版权归米哈游所有，相关素材归各自权利人所有，同人资源不适用 MIT，严禁商用与倒卖。详见 ASSETS.md。WebView2 组件沿用原包内 LICENSE.txt 和 NOTICE.txt。此社区修复未经原作者或游戏官方背书。
